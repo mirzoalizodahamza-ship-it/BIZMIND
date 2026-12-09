@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<title>BizMind — Бизнес-библиотека</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091426;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#101e35;border-bottom:1px solid #b9954b}
+.brand{font-size:28px;font-weight:bold;color:#e5c477}
+.sub{color:#aebbd0;font-size:13px;margin-top:5px}
+nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}
+button,select,input{font:inherit}
+nav button,.lang{background:#1b2b45;color:#fff;border:1px solid #344762;border-radius:9px;padding:10px}
+.lang{float:right}
+main{padding:18px;max-width:850px;margin:auto}
+h2{font-size:22px;color:#e5c477}
+.quote{background:#172944;border-left:4px solid #d5ae59;padding:18px;border-radius:10px;line-height:1.6}
+.search{width:100%;padding:14px;background:#14243b;border:1px solid #344762;border-radius:10px;color:white;margin:15px 0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.categories button{background:#1b2b45;color:#e5c477;border:1px solid #43536c;padding:9px;border-radius:20px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.book{background:#14243b;border:1px solid #344762;border-radius:12px;padding:14px}
+.cover{height:115px;background:linear-gradient(145deg,#263d5d,#b18b46);display:grid;place-items:center;font-size:35px;border-radius:8px;margin-bottom:12px}
+.book h3{font-size:15px;line-height:1.4}
+.book p{font-size:12px;color:#bdc9d8;line-height:1.5}
+.book button{background:#b9954b;color:#101827;border:0;border-radius:7px;padding:9px;width:100%;font-weight:bold}
+.panel{background:#14243b;padding:18px;border-radius:12px;margin-top:20px}
+footer{text-align:center;padding:30px;color:#9ba9bb;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<button class="lang" onclick="changeLang()" id="language">RU</button>
+<div class="brand">✦ BizMind</div>
+<div class="sub" id="subtitle">Бизнес-знания в одном месте</div>
+</header>
+<nav>
+<button onclick="showHome()" id="homeBtn">Главная</button>
+<button onclick="showLibrary()" id="libraryBtn">Библиотека</button>
+<button onclick="showFavorites()" id="favBtn">Избранное</button>
+</nav>
+<main>
+<section id="home">
+<h2 id="welcome">Развивай мышление. Создавай будущее.</h2>
+<div class="quote">
+<strong id="daily">Мысль дня</strong>
+<p id="quoteText">Большие результаты начинаются с маленьких, последовательных действий.</p>
+<small>— BizMind, авторская мысль</small>
+</div>
+<h2 id="popular">Популярные книги</h2>
+<div class="books" id="homeBooks"></div>
+</section>
+
+<section id="library" class="hidden">
+<h2 id="libraryTitle">Библиотека знаний</h2>
+<input class="search" id="search" placeholder="Поиск книги или автора..." oninput="render()">
+<div class="categories" id="categories"></div>
+<div class="books" id="bookList"></div>
+</section>
+
+<section id="favorites" class="hidden">
+<h2 id="favTitle">Избранное</h2>
+<div class="books" id="favList"></div>
+</section>
+
+<section id="details" class="hidden">
+<button onclick="showLibrary()" id="back">← Назад</button>
+<div class="panel" id="detailContent"></div>
+</section>
+</main>
+<footer>BizMind © 2026 · Учись. Развивайся. Создавай.</footer>
+
+<script>
+const translations={
+ru:{
+subtitle:"Бизнес-знания в одном месте",home:"Главная",library:"Библиотека",fav:"Избранное",
+welcome:"Развивай мышление. Создавай будущее.",daily:"Мысль дня",
+quote:"Большие результаты начинаются с маленьких, последовательных действий.",
+popular:"Популярные книги",libraryTitle:"Библиотека знаний",
+search:"Поиск книги или автора...",favTitle:"Избранное",read:"Изучить идеи",
+back:"← Назад",empty:"Пока нет сохранённых книг",all:"Все",
+categories:["Предпринимательство","Финансы","Маркетинг","Лидерство"],
+ideas:"Главные идеи",lesson:"Практический урок",save:"☆ В избранное",remove:"★ Удалить из избранного"
+},
+tg:{
+subtitle:"Донишҳои тиҷоратӣ дар як ҷо",home:"Асосӣ",library:"Китобхона",fav:"Дӯстдошта",
+welcome:"Тафаккурро инкишоф деҳ. Ояндаро соз.",daily:"Фикри рӯз",
+quote:"Натиҷаҳои бузург аз амалҳои хурд ва пайваста оғоз мешаванд.",
+popular:"Китобҳои машҳур",libraryTitle:"Китобхонаи дониш",
+search:"Ҷустуҷӯи китоб ё муаллиф...",favTitle:"Дӯстдошта",read:"Омӯхтани ғояҳо",
+back:"← Бозгашт",empty:"Ҳоло китобе захира нашудааст",all:"Ҳама",
+categories:["Соҳибкорӣ","Молия","Маркетинг","Роҳбарӣ"],
+ideas:"Ғояҳои асосӣ",lesson:"Дарси амалӣ",save:"☆ Ба дӯстдошта",remove:"★ Нест кардан"
+},
+uz:{
+subtitle:"Biznes bilimlari bir joyda",home:"Bosh sahifa",library:"Kutubxona",fav:"Sevimlilar",
+welcome:"Fikringizni rivojlantiring. Kelajakni yarating.",daily:"Kun fikri",
+quote:"Katta natijalar kichik va izchil harakatlardan boshlanadi.",
+popular:"Mashhur kitoblar",libraryTitle:"Bilimlar kutubxonasi",
+search:"Kitob yoki muallifni qidirish...",favTitle:"Sevimlilar",read:"G'oyalarni o'rganish",
+back:"← Orqaga",empty:"Hozircha saqlangan kitob yo'q",all:"Hammasi",
+categories:["Tadbirkorlik","Moliya","Marketing","Yetakchilik"],
+ideas:"Asosiy g'oyalar",lesson:"Amaliy dars",save:"☆ Sevimlilarga",remove:"★ O'chirish"
+}};
+const books=[
+{title:"The Lean Startup",author:"Eric Ries",cat:0,emoji:"🚀",desc:"Оригинальный обзор: как проверять бизнес-идеи небольшими экспериментами и учиться на обратной связи.",ideas:"Проверяй спрос до больших вложений. Создавай минимальный продукт. Измеряй результаты и улучшай решение.",lesson:"Придумай простую услугу и спроси десять потенциальных клиентов, нужна ли она им."},
+{title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",cat:1,emoji:"💰",desc:"Обзор идей о финансовой грамотности, активах, обязательствах и управлении деньгами.",ideas:"Различай активы и обязательства. Изучай денежные потоки. Развивай финансовые навыки.",lesson:"Запиши свои доходы и расходы за месяц и найди возможности для накоплений."},
+{title:"The Goal",author:"Eliyahu Goldratt",cat:3,emoji:"🏭",desc:"Обзор управленческих идей о производстве, ограничениях системы и повышении эффективности.",ideas:"Найди главное ограничение процесса. Улучшай всю систему, а не отдельный участок. Измеряй результат.",lesson:"Найди один этап своей работы, который чаще всего задерживает остальные."},
+{title:"Think and Grow Rich",author:"Napoleon Hill",cat:2,emoji:"🎯",desc:"Обзор идей о постановке целей, настойчивости и планировании действий.",ideas:"Определи конкретную цель. Разбей её на шаги. Регулярно оценивай прогресс.",lesson:"Запиши одну цель на ближайшие 30 дней и три действия для её достижения."}
+];
+let lang="ru",favorites=[],category=-1;
+function t(){return translations[lang]}
+function changeLang(){
+lang=lang==="ru"?"tg":lang==="tg"?"uz":"ru";
+document.getElementById("language").textContent=lang.toUpperCase();
+document.getElementById("subtitle").textContent=t().subtitle;
+homeBtn.textContent=t().home;libraryBtn.textContent=t().library;
+favBtn.textContent=t().fav;welcome.textContent=t().welcome;
+daily.textContent=t().daily;quoteText.textContent=t().quote;
+popular.textContent=t().popular;libraryTitle.textContent=t().libraryTitle;
+search.placeholder=t().search;favTitle.textContent=t().favTitle;
+back.textContent=t().back;render();
+}
+function card(b,i){
+return `<article class="book"><div class="cover">${b.emoji}</div>
+<h3>${b.title}</h3><p>${b.author}</p>
+<button onclick="openBook(${i})">${t().read}</button>
+</article>`;
+}
+function render(){
+homeBooks.innerHTML=books.slice(0,3).map((b,i)=>card(b,i)).join("");
+let filtered=books.filter((b,i)=>
+(category<0||b.cat===category)&&
+(b.title+" "+b.author).toLowerCase().includes((search.value||"").toLowerCase()));
+bookList.innerHTML=filtered.map(b=>card(b,books.indexOf(b))).join("");
+favList.innerHTML=favorites.length?favorites.map(i=>card(books[i],i)).join(""):`<p>${t().empty}</p>`;
+categories.innerHTML=`<button onclick="category=-1;render()">${t().all}</button>`+
+t().categories.map((c,i)=>`<button onclick="category=${i};render()">${c}</button>`).join("");
+}
+function hide(){["home","library","favorites","details"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
+function showHome(){hide();home.classList.remove("hidden")}
+function showLibrary(){hide();library.classList.remove("hidden")}
+function showFavorites(){hide();favoritesSection()}
+function favoritesSection(){document.getElementById("favorites").classList.remove("hidden");render()}
+function openBook(i){
+hide();details.classList.remove("hidden");let b=books[i];
+detailContent.innerHTML=`<div class="cover">${b.emoji}</div><h2>${b.title}</h2><p>${b.author}</p><p>${b.desc}</p><h3>${t().ideas}</h3><p>${b.ideas}</p><h3>${t().lesson}</h3><p>${b.lesson}</p><button onclick="toggleFav(${i})">${favorites.includes(i)?t().remove:t().save}</button>`;
+}
+function toggleFav(i){favorites.includes(i)?favorites=favorites.filter(x=>x!==i):favorites.push(i);openBook(i);render()}
+render();
+</script>
+</body>
+</html>
