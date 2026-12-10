@@ -102,7 +102,27 @@ richdad:{summary:"Kitob moliyaviy savodxonlik, aktivlar va majburiyatlar o‘rta
 goal:{summary:"Kitob ishlab chiqarish korxonasi haqidagi hikoya orqali bir bo‘limdagi cheklov butun tizim natijasiga qanday ta’sir qilishini ko‘rsatadi. Asosiy boshqaruv g‘oyasi — tor joyni topish va umumiy ish oqimini yaxshilash.",ideas:["Butun tizimni eng ko‘p sekinlashtirayotgan cheklovni aniqlang.","Har bir bo‘limni band ko‘rsatish uchun ortiqcha yuklamang — umumiy natija muhim.","Boshqa jarayonlarni cheklov imkoniyatiga moslashtiring.","Bir cheklov yaxshilangach, keyingisini izlang."],practice:"Ish yoki ishlab chiqarish jarayonini kuzating. Navbat yoki kechikish ko‘p yuz beradigan bosqichni toping va sababini aniqlang."},
 thinkrich:{summary:"Kitob maqsad qo‘yish, qat’iyat, rejalashtirish va shaxsiy tashabbus haqida. Uning amaliy qiymati umumiy istaklarni aniq harakatlarga aylantirish va rivojlanishni muntazam baholashdadir.",ideas:["Maqsadni aniq va tushunarli belgilang.","Katta maqsadni kichik vazifalarga ajrating.","Reja tuzing va natijani muntazam tekshiring.","Usul ishlamasa, uni o‘zgartirishga tayyor bo‘ling."],practice:"Keyingi 30 kun uchun erishish mumkin bo‘lgan bitta maqsad yozing. Shu haftada boshlash mumkin bo‘lgan uchta harakatni belgilang."}
 }};
-function openBook(id){const b=books.find(x=>x.id===id);if(!b)return;currentBook=id;go("detail");const isSaved=favorites.includes(id);const localized=bookTranslations[language]&&bookTranslations[language][id];const summary=localized?localized.summary:b.summary;const ideas=localized?localized.ideas:b.ideas;const practice=localized?localized.practice:b.practice;$("detailContent").innerHTML='<div class="eyebrow">'+tr().category+': '+tr().cats[b.cat]+'</div><h1>'+b.emoji+' '+b.title+'</h1><p class="muted">'+tr().author+': '+b.author+'</p><h2>'+tr().summary+'</h2><p>'+summary+'</p><h2>'+tr().ideas+'</h2><ul>'+ideas.map(x=>'<li>'+x+'</li>').join("")+'</ul><h2>'+tr().practice+'</h2><p>'+practice+'</p><button class="secondary" onclick="toggleFavorite(\\''+id+'\\')">'+(isSaved?tr().remove:tr().saved)+'</button><div class="locked"><div class="eyebrow">'+tr().premiumLock+'</div><p>'+tr().lockedText+'</p><button class="primary" onclick="go(\\'plans\\')">'+tr().plans+'</button></div>'}
+function openBook(id){
+ const book=books.find(item=>item.id===id);
+ if(!book)return;
+ currentBook=id;
+ go("detail");
+ const isSaved=favorites.includes(id);
+ const localized=bookTranslations[language]&&bookTranslations[language][id];
+ const summary=localized?localized.summary:book.summary;
+ const ideas=localized?localized.ideas:book.ideas;
+ const practice=localized?localized.practice:book.practice;
+ $("detailContent").innerHTML=
+  '<div class="eyebrow">'+tr().category+': '+tr().cats[book.cat]+'</div>'+
+  '<h1>'+book.emoji+' '+book.title+'</h1>'+
+  '<p class="muted">'+tr().author+': '+book.author+'</p>'+
+  '<h2>'+tr().summary+'</h2><p>'+summary+'</p>'+
+  '<h2>'+tr().ideas+'</h2><ul>'+ideas.map(item=>'<li>'+item+'</li>').join("")+'</ul>'+
+  '<h2>'+tr().practice+'</h2><p>'+practice+'</p>'+
+  '<button class="secondary" data-favorite-id="'+id+'" onclick="toggleFavorite(this.dataset.favoriteId)">'+(isSaved?tr().remove:tr().saved)+'</button>'+
+  '<div class="locked"><div class="eyebrow">'+tr().premiumLock+'</div><p>'+tr().lockedText+'</p>'+
+  '<button class="primary" data-section="plans" onclick="go(this.dataset.section)">'+tr().plans+'</button></div>';
+}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("bizmind-favorites",JSON.stringify(favorites))}catch(e){}openBook(id)}
 function premiumNotice(){alert(tr().notice)}
 applyLanguage();
