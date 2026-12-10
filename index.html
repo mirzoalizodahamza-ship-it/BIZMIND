@@ -174,7 +174,23 @@ async function signUp(){
   setAuthStatus("Проверь почту и подтверди адрес. Затем войди в аккаунт.");
  }
 }
-async function signIn(){
+async function resetPassword(){
+ const email=$("authEmail").value.trim();
+
+ if(!email)
+  return setAuthStatus("Сначала введи свой email.",true);
+
+ setAuthStatus("Отправляем письмо…");
+
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+  redirectTo:"https://mirzoalizodahamza-ship-it.github.io/BIZMIND/"
+ });
+
+ if(error)
+  return setAuthStatus(error.message,true);
+
+ setAuthStatus("Письмо отправлено! Проверь почту и перейди по ссылке для сброса пароля.");
+ } async function signIn(){
  if(!supabaseClient)return setAuthStatus("Подключение к Supabase недоступно. Обнови страницу.",true);
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password)return setAuthStatus("Введи email и пароль.",true);
