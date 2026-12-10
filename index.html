@@ -1,158 +1,99 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091426">
-<title>BizMind — Бизнес-библиотека</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081326">
+<meta name="description" content="BizMind — библиотека бизнес-книг, кратких содержаний и практических уроков на русском, таджикском и узбекском языках.">
+<title>BizMind — библиотека знаний</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#091426;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:24px 18px;background:#101e35;border-bottom:1px solid #b9954b}
-.brand{font-size:28px;font-weight:bold;color:#e5c477}
-.sub{color:#aebbd0;font-size:13px;margin-top:5px}
-nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}
-button,select,input{font:inherit}
-nav button,.lang{background:#1b2b45;color:#fff;border:1px solid #344762;border-radius:9px;padding:10px}
-.lang{float:right}
-main{padding:18px;max-width:850px;margin:auto}
-h2{font-size:22px;color:#e5c477}
-.quote{background:#172944;border-left:4px solid #d5ae59;padding:18px;border-radius:10px;line-height:1.6}
-.search{width:100%;padding:14px;background:#14243b;border:1px solid #344762;border-radius:10px;color:white;margin:15px 0}
-.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.categories button{background:#1b2b45;color:#e5c477;border:1px solid #43536c;padding:9px;border-radius:20px}
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.book{background:#14243b;border:1px solid #344762;border-radius:12px;padding:14px}
-.cover{height:115px;background:linear-gradient(145deg,#263d5d,#b18b46);display:grid;place-items:center;font-size:35px;border-radius:8px;margin-bottom:12px}
-.book h3{font-size:15px;line-height:1.4}
-.book p{font-size:12px;color:#bdc9d8;line-height:1.5}
-.book button{background:#b9954b;color:#101827;border:0;border-radius:7px;padding:9px;width:100%;font-weight:bold}
-.panel{background:#14243b;padding:18px;border-radius:12px;margin-top:20px}
-footer{text-align:center;padding:30px;color:#9ba9bb;font-size:12px}
-.hidden{display:none}
+:root{--bg:#071225;--surface:#101f37;--surface2:#172943;--line:#2b405d;--gold:#e4bd69;--gold2:#f3d994;--text:#f4f6fb;--muted:#aab8cc;--blue:#263e60;--green:#7fd1a7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c3151 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid rgba(228,189,105,.35);background:rgba(7,18,37,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:27px;font-weight:850;letter-spacing:.3px;color:var(--gold);text-decoration:none}.brand span{color:#fff}.tagline{font-size:12px;color:var(--muted);margin-top:-4px}.head-right{display:flex;align-items:center;gap:10px}
+.lang,.navbtn,.outline{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px}.lang{color:var(--gold);font-weight:750}
+nav{display:flex;gap:8px;padding:0 0 13px;flex-wrap:wrap}.navbtn{padding:8px 14px;font-size:14px}.navbtn.active{border-color:var(--gold);color:var(--gold);background:#25334a}
+main{padding:32px 0 70px}.hero{padding:30px 0 36px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:12px 0 16px;letter-spacing:-1.5px}.hero h1 em{font-style:normal;color:var(--gold)}.lead{color:var(--muted);max-width:620px;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.primary{background:linear-gradient(135deg,var(--gold2),#c99c48);border:0;color:#111b2b;font-weight:800;padding:13px 18px;border-radius:12px}.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--text);font-weight:700;padding:12px 18px;border-radius:12px}.hero-card{background:linear-gradient(145deg,#1c3150,#101d32);border:1px solid #425775;border-radius:22px;padding:25px;box-shadow:0 20px 50px #0004}.hero-icon{font-size:46px}.hero-card h3{margin:8px 0;color:var(--gold)}.hero-card p{color:var(--muted);font-size:14px;margin-bottom:0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 16px}.section-head h2{margin:0;color:var(--gold);font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.search{width:100%;padding:15px 17px;background:#0e1c31;border:1px solid var(--line);border-radius:14px;color:#fff;outline:none}.search:focus{border-color:var(--gold)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.chip{border:1px solid var(--line);background:#172943;color:var(--muted);padding:8px 13px;border-radius:99px;font-size:13px}.chip.active{border-color:var(--gold);color:var(--gold);background:#2b3445}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.book{background:linear-gradient(160deg,#152743,#0e1b30);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0;transition:transform .2s,border-color .2s}.book:hover{transform:translateY(-3px);border-color:#8c7549}.cover{height:140px;border-radius:12px;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle at 50% 30%,#425b7d,#172942 72%);border:1px solid #435a78}.book h3{font-size:16px;line-height:1.3;margin:13px 0 4px}.author{font-size:13px;color:var(--muted);margin:0 0 11px}.book-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:10px;color:var(--gold);border:1px solid #675735;border-radius:99px;padding:3px 7px}.book .secondary{width:100%;padding:9px;font-size:13px}
+.panel{background:linear-gradient(145deg,#142640,#0e1b30);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}.panel h2{color:var(--gold);margin:0 0 8px}.muted{color:var(--muted)}.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.plan{border:1px solid var(--line);border-radius:16px;padding:20px;background:#0c1a2e}.plan.premium{border-color:#a98a4c;background:linear-gradient(145deg,#2b2a29,#111e32)}.price{font-size:34px;font-weight:850;color:var(--gold);margin:6px 0}.price small{font-size:13px;color:var(--muted);font-weight:500}.plan ul{padding-left:20px;color:var(--muted);font-size:14px}.plan li{margin:7px 0}
+.detail{max-width:850px;margin:10px auto}.detail h1{font-size:clamp(27px,4vw,40px);margin:8px 0}.detail h2{font-size:20px;color:var(--gold);margin-top:24px}.detail p,.detail li{color:#d1d9e5}.detail .locked{border:1px dashed #a98a4c;border-radius:14px;padding:18px;background:#28291f;margin-top:18px}.back{margin-bottom:16px}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#243650;border:1px solid #536986;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:30;max-width:90%;text-align:center}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-card{max-width:none}}
+@media(max-width:520px){.wrap{padding:0 15px}.head{min-height:68px}.brand{font-size:23px}.tagline{font-size:10px}.hero{padding-top:20px}.hero h1{font-size:38px}.grid{gap:10px}.book{padding:10px}.cover{height:110px}.book h3{font-size:14px}.plans{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
-<button class="lang" onclick="changeLang()" id="language">RU</button>
-<div class="brand">✦ BizMind</div>
-<div class="sub" id="subtitle">Бизнес-знания в одном месте</div>
-</header>
-<nav>
-<button onclick="showHome()" id="homeBtn">Главная</button>
-<button onclick="showLibrary()" id="libraryBtn">Библиотека</button>
-<button onclick="showFavorites()" id="favBtn">Избранное</button>
-</nav>
-<main>
+<header><div class="wrap">
+ <div class="head"><a class="brand" href="#" onclick="go('home');return false">✦ Biz<span>Mind</span><div class="tagline" id="tagline">Библиотека бизнес-знаний</div></a>
+ <div class="head-right"><button class="lang" id="langBtn" onclick="cycleLanguage()">RU ▾</button></div></div>
+ <nav aria-label="Основная навигация">
+  <button class="navbtn active" id="navHome" onclick="go('home')">Главная</button>
+  <button class="navbtn" id="navLibrary" onclick="go('library')">Библиотека</button>
+  <button class="navbtn" id="navSaved" onclick="go('saved')">Избранное</button>
+  <button class="navbtn" id="navPlans" onclick="go('plans')">Premium</button>
+ </nav>
+</div></header>
+<main class="wrap">
 <section id="home">
-<h2 id="welcome">Развивай мышление. Создавай будущее.</h2>
-<div class="quote">
-<strong id="daily">Мысль дня</strong>
-<p id="quoteText">Большие результаты начинаются с маленьких, последовательных действий.</p>
-<small>— BizMind, авторская мысль</small>
-</div>
-<h2 id="popular">Популярные книги</h2>
-<div class="books" id="homeBooks"></div>
+ <div class="hero"><div><div class="eyebrow" id="eyebrow">ЧИТАЙ · ДУМАЙ · ДЕЙСТВУЙ</div><h1 id="heroTitle">Знания, которые <em>помогают расти</em></h1><p class="lead" id="heroLead">Изучай главные идеи бизнес-книг, развивай финансовое мышление и применяй знания в жизни и работе.</p>
+ <div class="hero-actions"><button class="primary" onclick="go('library')" id="exploreBtn">Открыть библиотеку</button><button class="secondary" onclick="go('plans')" id="premiumBtn">Узнать о Premium</button></div></div>
+ <aside class="hero-card"><div class="hero-icon">📚</div><h3 id="dailyTitle">Идея BizMind</h3><p id="dailyText">Не просто читай — выбери одну идею из книги и попробуй применить её сегодня.</p></aside></div>
+ <div class="section-head"><div><h2 id="popularTitle">Популярные книги</h2><p id="popularSub">Начни с проверенных бизнес-идей</p></div></div>
+ <div class="grid" id="featuredGrid"></div>
 </section>
-
 <section id="library" class="hidden">
-<h2 id="libraryTitle">Библиотека знаний</h2>
-<input class="search" id="search" placeholder="Поиск книги или автора..." oninput="render()">
-<div class="categories" id="categories"></div>
-<div class="books" id="bookList"></div>
+ <div class="section-head"><div><h2 id="libraryTitle">Библиотека знаний</h2><p id="librarySub">Краткие содержания и практические идеи</p></div></div>
+ <input class="search" id="search" type="search" placeholder="Поиск книги или автора..." oninput="renderBooks()">
+ <div class="filters" id="filters"></div><div class="grid" id="bookGrid"></div>
 </section>
-
-<section id="favorites" class="hidden">
-<h2 id="favTitle">Избранное</h2>
-<div class="books" id="favList"></div>
+<section id="saved" class="hidden">
+ <div class="section-head"><div><h2 id="savedTitle">Избранное</h2><p id="savedSub">Книги, которые ты сохранил</p></div></div><div class="grid" id="savedGrid"></div>
 </section>
-
-<section id="details" class="hidden">
-<button onclick="showLibrary()" id="back">← Назад</button>
-<div class="panel" id="detailContent"></div>
+<section id="plans" class="hidden">
+ <div class="section-head"><div><h2 id="plansTitle">Выбери свой уровень знаний</h2><p id="plansSub">Начни бесплатно и переходи на Premium, когда будешь готов</p></div></div>
+ <div class="plans">
+  <article class="plan"><div class="eyebrow" id="freeName">БЕСПЛАТНО</div><div class="price">£0 <small id="freeForever">/ навсегда</small></div><ul id="freeFeatures"><li>Краткие содержания книг</li><li>Основные идеи</li><li>Поиск по библиотеке</li><li>Избранное</li></ul><button class="secondary" onclick="go('library')" id="freeBtn">Начать бесплатно</button></article>
+  <article class="plan premium"><div class="eyebrow" id="premiumName">PREMIUM</div><div class="price">£2.99 <small id="monthly">/ месяц</small></div><ul id="premiumFeatures"><li>Всё из бесплатного плана</li><li>Расширенные конспекты</li><li>Практические задания и выводы</li><li>Пошаговые планы применения</li></ul><button class="primary" onclick="premiumNotice()" id="subscribeBtn">Оформить Premium</button><p class="muted" style="font-size:12px" id="billingNote">Оплата и личные аккаунты будут подключены после настройки платёжной системы.</p></article>
+ </div>
+ <div class="panel"><h2 id="hybridTitle">Гибридная библиотека</h2><p class="muted" id="hybridText">Часть материалов доступна бесплатно. Расширенные материалы Premium будут открываться подписчикам после подключения безопасной оплаты и проверки подписки.</p></div>
 </section>
+<section id="detail" class="hidden"><div class="detail"><button class="secondary back" onclick="go('library')" id="backBtn">← Назад в библиотеку</button><div id="detailContent"></div></div></section>
 </main>
-<footer>BizMind © 2026 · Учись. Развивайся. Создавай.</footer>
-
+<footer><div class="wrap">✦ BizMind © 2026 · <span id="footerText">Учись. Развивайся. Создавай.</span><br><span id="disclaimer">Авторские краткие обзоры и учебные заметки. BizMind не заменяет чтение оригинальных книг.</span></div></footer>
 <script>
-const translations={
-ru:{
-subtitle:"Бизнес-знания в одном месте",home:"Главная",library:"Библиотека",fav:"Избранное",
-welcome:"Развивай мышление. Создавай будущее.",daily:"Мысль дня",
-quote:"Большие результаты начинаются с маленьких, последовательных действий.",
-popular:"Популярные книги",libraryTitle:"Библиотека знаний",
-search:"Поиск книги или автора...",favTitle:"Избранное",read:"Изучить идеи",
-back:"← Назад",empty:"Пока нет сохранённых книг",all:"Все",
-categories:["Предпринимательство","Финансы","Маркетинг","Лидерство"],
-ideas:"Главные идеи",lesson:"Практический урок",save:"☆ В избранное",remove:"★ Удалить из избранного"
-},
-tg:{
-subtitle:"Донишҳои тиҷоратӣ дар як ҷо",home:"Асосӣ",library:"Китобхона",fav:"Дӯстдошта",
-welcome:"Тафаккурро инкишоф деҳ. Ояндаро соз.",daily:"Фикри рӯз",
-quote:"Натиҷаҳои бузург аз амалҳои хурд ва пайваста оғоз мешаванд.",
-popular:"Китобҳои машҳур",libraryTitle:"Китобхонаи дониш",
-search:"Ҷустуҷӯи китоб ё муаллиф...",favTitle:"Дӯстдошта",read:"Омӯхтани ғояҳо",
-back:"← Бозгашт",empty:"Ҳоло китобе захира нашудааст",all:"Ҳама",
-categories:["Соҳибкорӣ","Молия","Маркетинг","Роҳбарӣ"],
-ideas:"Ғояҳои асосӣ",lesson:"Дарси амалӣ",save:"☆ Ба дӯстдошта",remove:"★ Нест кардан"
-},
-uz:{
-subtitle:"Biznes bilimlari bir joyda",home:"Bosh sahifa",library:"Kutubxona",fav:"Sevimlilar",
-welcome:"Fikringizni rivojlantiring. Kelajakni yarating.",daily:"Kun fikri",
-quote:"Katta natijalar kichik va izchil harakatlardan boshlanadi.",
-popular:"Mashhur kitoblar",libraryTitle:"Bilimlar kutubxonasi",
-search:"Kitob yoki muallifni qidirish...",favTitle:"Sevimlilar",read:"G'oyalarni o'rganish",
-back:"← Orqaga",empty:"Hozircha saqlangan kitob yo'q",all:"Hammasi",
-categories:["Tadbirkorlik","Moliya","Marketing","Yetakchilik"],
-ideas:"Asosiy g'oyalar",lesson:"Amaliy dars",save:"☆ Sevimlilarga",remove:"★ O'chirish"
-}};
+const copy={
+ru:{tag:"Библиотека бизнес-знаний",home:"Главная",library:"Библиотека",saved:"Избранное",plans:"Premium",eyebrow:"ЧИТАЙ · ДУМАЙ · ДЕЙСТВУЙ",hero:"Знания, которые <em>помогают расти</em>",lead:"Изучай главные идеи бизнес-книг, развивай финансовое мышление и применяй знания в жизни и работе.",explore:"Открыть библиотеку",premium:"Узнать о Premium",dailyTitle:"Идея BizMind",daily:"Не просто читай — выбери одну идею из книги и попробуй применить её сегодня.",popular:"Популярные книги",popularSub:"Начни с проверенных бизнес-идей",libraryTitle:"Библиотека знаний",librarySub:"Краткие содержания и практические идеи",search:"Поиск книги или автора...",savedTitle:"Избранное",savedSub:"Книги, которые ты сохранил",plansTitle:"Выбери свой уровень знаний",plansSub:"Начни бесплатно и переходи на Premium, когда будешь готов",all:"Все",cats:["Предпринимательство","Финансы","Менеджмент","Лидерство"],read:"Читать обзор",free:"БЕСПЛАТНО",forever:"/ навсегда",freeItems:["Краткие содержания книг","Основные идеи","Поиск по библиотеке","Избранное"],freeBtn:"Начать бесплатно",premiumName:"PREMIUM",month:"/ месяц",premiumItems:["Всё из бесплатного плана","Расширенные конспекты","Практические задания и выводы","Пошаговые планы применения"],subscribe:"Оформить Premium",billing:"Оплата и личные аккаунты будут подключены после настройки платёжной системы.",hybridTitle:"Гибридная библиотека",hybrid:"Часть материалов доступна бесплатно. Расширенные материалы Premium будут открываться подписчикам после подключения безопасной оплаты и проверки подписки.",back:"← Назад в библиотеку",ideas:"Главные идеи",summary:"Краткое содержание",practice:"Попробуй на практике",premiumLock:"Расширенный конспект Premium",lockedText:"Этот раздел предназначен для подписчиков Premium. Подключение оплаты ещё не завершено — подписка пока не продаётся.",saved:"☆ В избранное",remove:"★ Убрать из избранного",empty:"Здесь пока пусто. Добавь книгу в избранное из её обзора.",noResults:"Ничего не найдено. Попробуй изменить запрос.",footer:"Учись. Развивайся. Создавай.",disclaimer:"Авторские краткие обзоры и учебные заметки. BizMind не заменяет чтение оригинальных книг.",notice:"Платёжная система ещё не подключена. Сейчас нельзя оформить или оплатить подписку.",author:"Автор",category:"Категория"},
+tg:{tag:"Китобхонаи донишҳои тиҷоратӣ",home:"Асосӣ",library:"Китобхона",saved:"Дӯстдошта",plans:"Premium",eyebrow:"БИХОН · АНДЕША КУН · АМАЛ НАМО",hero:"Донише, ки <em>ба рушд ёрӣ медиҳад</em>",lead:"Ғояҳои асосии китобҳои тиҷоратиро омӯз, тафаккури молиявиро инкишоф деҳ ва донишро дар зиндагӣ истифода бар.",explore:"Кушодани китобхона",premium:"Маълумот дар бораи Premium",dailyTitle:"Ғояи BizMind",daily:"Танҳо нахон — як ғояро интихоб кун ва имрӯз онро дар амал санҷ.",popular:"Китобҳои машҳур",popularSub:"Аз ғояҳои санҷидашуда оғоз кун",libraryTitle:"Китобхонаи дониш",librarySub:"Хулосаҳои кӯтоҳ ва ғояҳои амалӣ",search:"Ҷустуҷӯи китоб ё муаллиф...",savedTitle:"Дӯстдошта",savedSub:"Китобҳои захиракардаи ту",plansTitle:"Сатҳи дониши худро интихоб кун",plansSub:"Ройгон оғоз кун ва баъд ба Premium гузар",all:"Ҳама",cats:["Соҳибкорӣ","Молия","Идоракунӣ","Роҳбарӣ"],read:"Хондани шарҳ",free:"РОЙГОН",forever:"/ ҳамеша",freeItems:["Хулосаҳои кӯтоҳи китобҳо","Ғояҳои асосӣ","Ҷустуҷӯ дар китобхона","Дӯстдошта"],freeBtn:"Ройгон оғоз кардан",premiumName:"PREMIUM",month:"/ моҳ",premiumItems:["Ҳамаи имкониятҳои ройгон","Конспектҳои муфассал","Машқҳои амалӣ ва хулосаҳо","Нақшаҳои қадам ба қадам"],subscribe:"Гирифтани Premium",billing:"Пардохт ва ҳисобҳои шахсӣ баъд аз танзими низоми пардохт пайваст мешаванд.",hybridTitle:"Китобхонаи гибридӣ",hybrid:"Қисме аз мавод ройгон аст. Маводи васеи Premium баъд аз пайваст кардани пардохти бехатар дастрас мешавад.",back:"← Бозгашт ба китобхона",ideas:"Ғояҳои асосӣ",summary:"Хулосаи кӯтоҳ",practice:"Дар амал санҷ",premiumLock:"Конспекти васеи Premium",lockedText:"Ин бахш барои муштариёни Premium аст. Пардохт ҳанӯз пайваст нашудааст — обуна ҳоло фурӯхта намешавад.",saved:"☆ Ба дӯстдошта",remove:"★ Аз дӯстдошта гирифтан",empty:"Ҳоло холӣ аст. Аз шарҳи китоб онро ба дӯстдошта илова кун.",noResults:"Ҳеҷ чиз ёфт нашуд. Ҷустуҷӯро тағйир деҳ.",footer:"Бихон. Инкишоф ёб. Эҷод кун.",disclaimer:"Шарҳҳои кӯтоҳи муаллифӣ ва қайдҳои омӯзишӣ. BizMind ҷойгузини китобҳои аслӣ нест.",notice:"Низоми пардохт ҳанӯз пайваст нашудааст. Ҳоло обунаро харидан мумкин нест.",author:"Муаллиф",category:"Категория"},
+uz:{tag:"Biznes bilimlari kutubxonasi",home:"Bosh sahifa",library:"Kutubxona",saved:"Sevimlilar",plans:"Premium",eyebrow:"O‘QI · FIKRLA · HARAKAT QIL",hero:"O‘sishga <em>yordam beradigan bilim</em>",lead:"Biznes kitoblarining asosiy g‘oyalarini o‘rganing, moliyaviy fikrlashni rivojlantiring va bilimni hayotda qo‘llang.",explore:"Kutubxonani ochish",premium:"Premium haqida",dailyTitle:"BizMind g‘oyasi",daily:"Shunchaki o‘qimang — bitta g‘oyani tanlang va bugun amalda sinab ko‘ring.",popular:"Mashhur kitoblar",popularSub:"Sinovdan o‘tgan biznes g‘oyalaridan boshlang",libraryTitle:"Bilimlar kutubxonasi",librarySub:"Qisqa mazmun va amaliy g‘oyalar",search:"Kitob yoki muallifni qidirish...",savedTitle:"Sevimlilar",savedSub:"Saqlangan kitoblaringiz",plansTitle:"Bilim darajangizni tanlang",plansSub:"Bepul boshlang, tayyor bo‘lganda Premiumga o‘ting",all:"Hammasi",cats:["Tadbirkorlik","Moliya","Boshqaruv","Yetakchilik"],read:"Sharhni o‘qish",free:"BEPUL",forever:"/ doimiy",freeItems:["Kitoblarning qisqa mazmuni","Asosiy g‘oyalar","Kutubxonadan qidirish","Sevimlilar"],freeBtn:"Bepul boshlash",premiumName:"PREMIUM",month:"/ oy",premiumItems:["Bepul tarifdagi barcha imkoniyatlar","Batafsil konspektlar","Amaliy topshiriqlar va xulosalar","Bosqichma-bosqich rejalar"],subscribe:"Premiumga obuna bo‘lish",billing:"To‘lov va shaxsiy hisoblar to‘lov tizimi sozlangandan keyin ulanadi.",hybridTitle:"Gibrid kutubxona",hybrid:"Materiallarning bir qismi bepul. Premium materiallari xavfsiz to‘lov va obuna tekshiruvi ulangandan keyin ochiladi.",back:"← Kutubxonaga qaytish",ideas:"Asosiy g‘oyalar",summary:"Qisqa mazmun",practice:"Amalda sinab ko‘ring",premiumLock:"Premium batafsil konspekti",lockedText:"Bu bo‘lim Premium obunachilari uchun. To‘lov tizimi hali ulanmagan — obunani hozircha sotib olib bo‘lmaydi.",saved:"☆ Sevimlilarga",remove:"★ Sevimlilardan olib tashlash",empty:"Hozircha bo‘sh. Kitob sharhidan uni sevimlilarga qo‘shing.",noResults:"Hech narsa topilmadi. Qidiruvni o‘zgartiring.",footer:"O‘rganing. Rivojlaning. Yarating.",disclaimer:"Mualliflik qisqa sharhlari va o‘quv qaydlari. BizMind asl kitoblarni o‘qish o‘rnini bosmaydi.",notice:"To‘lov tizimi hali ulanmagan. Hozir obunani rasmiylashtirib bo‘lmaydi.",author:"Muallif",category:"Turkum"}
+};
 const books=[
-{title:"The Lean Startup",author:"Eric Ries",cat:0,emoji:"🚀",desc:"Оригинальный обзор: как проверять бизнес-идеи небольшими экспериментами и учиться на обратной связи.",ideas:"Проверяй спрос до больших вложений. Создавай минимальный продукт. Измеряй результаты и улучшай решение.",lesson:"Придумай простую услугу и спроси десять потенциальных клиентов, нужна ли она им."},
-{title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",cat:1,emoji:"💰",desc:"Обзор идей о финансовой грамотности, активах, обязательствах и управлении деньгами.",ideas:"Различай активы и обязательства. Изучай денежные потоки. Развивай финансовые навыки.",lesson:"Запиши свои доходы и расходы за месяц и найди возможности для накоплений."},
-{title:"The Goal",author:"Eliyahu Goldratt",cat:3,emoji:"🏭",desc:"Обзор управленческих идей о производстве, ограничениях системы и повышении эффективности.",ideas:"Найди главное ограничение процесса. Улучшай всю систему, а не отдельный участок. Измеряй результат.",lesson:"Найди один этап своей работы, который чаще всего задерживает остальные."},
-{title:"Think and Grow Rich",author:"Napoleon Hill",cat:2,emoji:"🎯",desc:"Обзор идей о постановке целей, настойчивости и планировании действий.",ideas:"Определи конкретную цель. Разбей её на шаги. Регулярно оценивай прогресс.",lesson:"Запиши одну цель на ближайшие 30 дней и три действия для её достижения."}
+{id:"lean",title:"The Lean Startup",author:"Eric Ries",cat:0,emoji:"🚀",level:"Бизнес",summary:"Книга знакомит с подходом к запуску проектов через быстрые эксперименты, обратную связь клиентов и постоянное улучшение. Вместо того чтобы долго создавать продукт в изоляции, предприниматель проверяет предположения на практике.",ideas:["Сначала проверь, существует ли реальная потребность клиента.","Создавай простую первую версию продукта, чтобы быстро получить обратную связь.","Измеряй результаты экспериментов и меняй подход на основе данных.","Улучшай продукт небольшими последовательными шагами."],practice:"Выбери одну бизнес-идею. До крупных расходов поговори с потенциальными клиентами и выясни, какую проблему они действительно хотят решить.",premium:"Составь список из трёх главных предположений о своей идее. Для каждого придумай недорогой эксперимент, критерий успеха и срок проверки. После эксперимента запиши, что следует продолжить, изменить или остановить."},
+{id:"richdad",title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",cat:1,emoji:"💰",level:"Финансы",summary:"Книга предлагает задуматься о финансовом образовании, различии между активами и обязательствами и роли денежных потоков в личных финансах. Её идеи полезно рассматривать как повод анализировать собственные решения, а не как универсальную инвестиционную инструкцию.",ideas:["Развивай финансовую грамотность и понимание денежных потоков.","Различай то, что приносит деньги, и то, что регулярно требует расходов.","Учитывай риски и изучай финансовые решения до того, как вкладывать деньги.","Старайся планировать расходы и формировать накопления."],practice:"В течение месяца записывай доходы и расходы. Раздели регулярные траты, обязательства и накопления, затем найди одну статью расходов, которую можно оптимизировать.",premium:"Создай личный финансовый отчёт: доходы, постоянные расходы, переменные расходы, долги и накопления. Определи реалистичную цель на 90 дней и пересматривай план каждую неделю.",premiumNote:"Идеи книги не являются гарантией доходности или персональной инвестиционной рекомендацией."},
+{id:"goal",title:"The Goal",author:"Eliyahu M. Goldratt",cat:2,emoji:"🏭",level:"Менеджмент",summary:"В книге через историю производственного предприятия объясняется, как ограничения одного участка могут влиять на результат всей системы. Главная управленческая мысль — искать узкое место и улучшать общий поток работы.",ideas:["Определи ограничение, которое сильнее всего замедляет всю систему.","Не загружай каждый участок ради видимой занятости — важен общий результат.","Согласуй остальные процессы с возможностями узкого места.","После улучшения одного ограничения ищи следующее."],practice:"Посмотри на рабочий или производственный процесс. Найди этап, на котором чаще всего образуется очередь или задержка, и выясни причину.",premium:"Нарисуй последовательность процесса от заказа до готового результата. Отметь время ожидания и обработки на каждом этапе. Выбери самое сильное ограничение, предложи одно улучшение и сравни показатели до и после.",},
+{id:"thinkrich",title:"Think and Grow Rich",author:"Napoleon Hill",cat:3,emoji:"🎯",level:"Лидерство",summary:"Книга посвящена целям, настойчивости, планированию и личной инициативе. Её практическая ценность — в том, чтобы превращать абстрактные желания в конкретные действия и регулярно оценивать продвижение.",ideas:["Формулируй цель ясно и конкретно.","Разделяй большую цель на небольшие действия.","Составляй план и регулярно проверяй прогресс.","Будь готов пересматривать методы, если они не работают."],practice:"Запиши одну достижимую цель на следующие 30 дней. Определи три действия, которые можно начать уже на этой неделе.",premium:"Сделай 30-дневный план: результат, три ключевых действия, сроки, возможные препятствия и способ измерения прогресса. В конце каждой недели отмечай выполненное и корректируй следующий шаг."}
 ];
-let lang="ru",favorites=[],category=-1;
-function t(){return translations[lang]}
-function changeLang(){
-lang=lang==="ru"?"tg":lang==="tg"?"uz":"ru";
-document.getElementById("language").textContent=lang.toUpperCase();
-document.getElementById("subtitle").textContent=t().subtitle;
-homeBtn.textContent=t().home;libraryBtn.textContent=t().library;
-favBtn.textContent=t().fav;welcome.textContent=t().welcome;
-daily.textContent=t().daily;quoteText.textContent=t().quote;
-popular.textContent=t().popular;libraryTitle.textContent=t().libraryTitle;
-search.placeholder=t().search;favTitle.textContent=t().favTitle;
-back.textContent=t().back;render();
+let language="ru",category=-1,currentBook=null;
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem("bizmind-favorites")||"[]")}catch(e){favorites=[]}
+const $=id=>document.getElementById(id),tr=()=>copy[language];
+function setText(id,value){$(id).textContent=value}
+function cycleLanguage(){language=language==="ru"?"tg":language==="tg"?"uz":"ru";document.documentElement.lang=language;$("langBtn").textContent=language.toUpperCase()+" ▾";applyLanguage();go("home")}
+function applyLanguage(){
+const t=tr();const ids={tagline:"tag",navHome:"home",navLibrary:"library",navSaved:"saved",navPlans:"plans",eyebrow:"eyebrow",heroLead:"lead",exploreBtn:"explore",premiumBtn:"premium",dailyTitle:"dailyTitle",dailyText:"daily",popularTitle:"popular",popularSub:"popularSub",libraryTitle:"libraryTitle",librarySub:"librarySub",savedTitle:"savedTitle",savedSub:"savedSub",plansTitle:"plansTitle",plansSub:"plansSub",freeName:"free",freeForever:"forever",freeBtn:"freeBtn",premiumName:"premiumName",monthly:"month",subscribeBtn:"subscribe",billingNote:"billing",hybridTitle:"hybridTitle",hybridText:"hybrid",backBtn:"back",footerText:"footer",disclaimer:"disclaimer"};
+for(const [id,key] of Object.entries(ids))setText(id,t[key]);
+$("heroTitle").innerHTML=t.hero;$("freeFeatures").innerHTML=t.freeItems.map(x=>"<li>"+x+"</li>").join("");$("premiumFeatures").innerHTML=t.premiumItems.map(x=>"<li>"+x+"</li>").join("");$("search").placeholder=t.search;renderBooks();if(currentBook)openBook(currentBook);
 }
-function card(b,i){
-return `<article class="book"><div class="cover">${b.emoji}</div>
-<h3>${b.title}</h3><p>${b.author}</p>
-<button onclick="openBook(${i})">${t().read}</button>
-</article>`;
-}
-function render(){
-homeBooks.innerHTML=books.slice(0,3).map((b,i)=>card(b,i)).join("");
-let filtered=books.filter((b,i)=>
-(category<0||b.cat===category)&&
-(b.title+" "+b.author).toLowerCase().includes((search.value||"").toLowerCase()));
-bookList.innerHTML=filtered.map(b=>card(b,books.indexOf(b))).join("");
-favList.innerHTML=favorites.length?favorites.map(i=>card(books[i],i)).join(""):`<p>${t().empty}</p>`;
-categories.innerHTML=`<button onclick="category=-1;render()">${t().all}</button>`+
-t().categories.map((c,i)=>`<button onclick="category=${i};render()">${c}</button>`).join("");
-}
-function hide(){["home","library","favorites","details"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
-function showHome(){hide();home.classList.remove("hidden")}
-function showLibrary(){hide();library.classList.remove("hidden")}
-function showFavorites(){hide();favoritesSection()}
-function favoritesSection(){document.getElementById("favorites").classList.remove("hidden");render()}
-function openBook(i){
-hide();details.classList.remove("hidden");let b=books[i];
-detailContent.innerHTML=`<div class="cover">${b.emoji}</div><h2>${b.title}</h2><p>${b.author}</p><p>${b.desc}</p><h3>${t().ideas}</h3><p>${b.ideas}</p><h3>${t().lesson}</h3><p>${b.lesson}</p><button onclick="toggleFav(${i})">${favorites.includes(i)?t().remove:t().save}</button>`;
-}
-function toggleFav(i){favorites.includes(i)?favorites=favorites.filter(x=>x!==i):favorites.push(i);openBook(i);render()}
-render();
+function go(section){["home","library","saved","plans","detail"].forEach(id=>$(id).classList.toggle("hidden",id!==section));["Home","Library","Saved","Plans"].forEach(k=>$("nav"+k).classList.toggle("active",section===k.toLowerCase()));if(section==="library")renderBooks();if(section==="saved")renderSaved();window.scrollTo({top:0,behavior:"smooth"})}
+function card(b){return '<article class="book"><div class="cover">'+b.emoji+'</div><h3>'+b.title+'</h3><p class="author">'+b.author+'</p><div class="book-meta"><span class="tag">'+tr().cats[b.cat]+'</span><span class="tag">Free</span></div><button class="secondary" onclick="openBook(\''+b.id+'\')">'+tr().read+'</button></article>'}
+function renderBooks(){const q=($("search").value||"").toLowerCase();const filtered=books.filter(b=>(category<0||b.cat===category)&&(b.title+" "+b.author+" "+b.summary).toLowerCase().includes(q));$("bookGrid").innerHTML=filtered.length?filtered.map(card).join(""):'<div class="empty">'+tr().noResults+'</div>';$("featuredGrid").innerHTML=books.slice(0,3).map(card).join("");$("filters").innerHTML='<button class="chip '+(category<0?"active":"")+'" onclick="setCategory(-1)">'+tr().all+'</button>'+tr().cats.map((c,i)=>'<button class="chip '+(category===i?"active":"")+'" onclick="setCategory('+i+')">'+c+'</button>').join("")}
+function setCategory(n){category=n;renderBooks()}
+function renderSaved(){const selected=books.filter(b=>favorites.includes(b.id));$("savedGrid").innerHTML=selected.length?selected.map(card).join(""):'<div class="empty">'+tr().empty+'</div>'}
+function openBook(id){const b=books.find(x=>x.id===id);if(!b)return;currentBook=id;go("detail");const isSaved=favorites.includes(id);$("detailContent").innerHTML='<div class="eyebrow">'+tr().category+': '+tr().cats[b.cat]+'</div><h1>'+b.emoji+' '+b.title+'</h1><p class="muted">'+tr().author+': '+b.author+'</p><h2>'+tr().summary+'</h2><p>'+b.summary+'</p><h2>'+tr().ideas+'</h2><ul>'+b.ideas.map(x=>'<li>'+x+'</li>').join("")+'</ul><h2>'+tr().practice+'</h2><p>'+b.practice+'</p><button class="secondary" onclick="toggleFavorite(\''+id+'\')">'+(isSaved?tr().remove:tr().saved)+'</button><div class="locked"><div class="eyebrow">'+tr().premiumLock+'</div><p>'+tr().lockedText+'</p><button class="primary" onclick="go(\'plans\')">'+tr().plans+'</button></div>'}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("bizmind-favorites",JSON.stringify(favorites))}catch(e){}openBook(id)}
+function premiumNotice(){alert(tr().notice)}
+applyLanguage();
 </script>
-</body>
-</html>
+</body></html>
