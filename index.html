@@ -231,13 +231,33 @@ async function saveNewPassword(){
  $("authForm").classList.add("hidden");
  refreshAuthUI();
  setAuthStatus("Пароль успешно изменён! Теперь можешь войти.");
-} 
- async function initAuth(){
- if(!supabaseClient){setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);return;}
+}
+ 
+async function initAuth(){
+ if(!supabaseClient){
+  setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);
+  return;
+ }
+
  const {data}=await supabaseClient.auth.getSession();
- currentUser=data.session?data.session.user:null;refreshAuthUI();
- supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?session.user:null;refreshAuthUI()});
+ currentUser=data.session?data.session.user:null;
+ refreshAuthUI();
+
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  currentUser=session?session.user:null;
+  refreshAuthUI();
+
+  if(event==="PASSWORD_RECOVERY"){
+   $("authForm").classList.add("hidden");
+   $("signedIn").classList.add("hidden");
+   $("passwordResetForm").classList.remove("hidden");
+   setAuthStatus("Введи новый пароль.");
+  }
+ });
+
  setAuthStatus(currentUser?"Ты уже вошёл в аккаунт.":"Войди или создай новый аккаунт.");
+}
+
 }
 applyLanguage();
 initAuth();
