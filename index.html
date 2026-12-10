@@ -140,14 +140,35 @@ function refreshAuthUI(){
  if(!supabaseClient)setAuthStatus("Не удалось загрузить библиотеку авторизации. Обнови страницу или проверь подключение к интернету.",true);
 }
 async function signUp(){
- if(!supabaseClient)return setAuthStatus("Подключение к Supabase недоступно. Обнови страницу.",true);
- const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||password.length<6)return setAuthStatus("Введи действующий email и пароль не короче 6 символов.",true);
+ if(!supabaseClient)
+  return setAuthStatus("Подключение к Supabase недоступно.",true);
+
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+
+ if(!email || password.length<6)
+  return setAuthStatus("Введи действующий email и пароль не короче 6 символов.",true);
+
  setAuthStatus("Создаём аккаунт…");
- const {data,error}=await supabaseClient.auth.signUp({email,password});
- if(error)return setAuthStatus(error.message,true);
- if(data.session){currentUser=data.user;refreshAuthUI();setAuthStatus("Аккаунт создан. Ты вошёл в BizMind.");}
- else setAuthStatus("Почти готово! Проверь почту и подтверди адрес, затем войди в аккаунт.");
+
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,
+  password,
+  options:{
+   emailRedirectTo:"https://mirzoalizodahamza-ship-it.github.io/BIZMIND/"
+  }
+ });
+
+ if(error)
+  return setAuthStatus(error.message,true);
+
+ if(data.session){
+  currentUser=data.user;
+  refreshAuthUI();
+  setAuthStatus("Аккаунт создан. Ты вошёл в BizMind.");
+ }else{
+  setAuthStatus("Проверь почту и подтверди адрес. Затем войди в аккаунт.");
+ }
 }
 async function signIn(){
  if(!supabaseClient)return setAuthStatus("Подключение к Supabase недоступно. Обнови страницу.",true);
