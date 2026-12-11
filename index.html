@@ -168,7 +168,9 @@ function setAuthStatus(message,isError=false){const el=$("authStatus");if(el){el
 function refreshAuthUI(){
  $("authForm").classList.toggle("hidden",!!currentUser);
  $("signedIn").classList.toggle("hidden",!currentUser);
- $("signedInEmail").textContent=currentUser?("Вы вошли как: "+currentUser.email):"";
+$("signedInEmail").textContent=currentUser
+ ?("Здравствуйте, "+(currentUser.user_metadata?.full_name || "пользователь")+"! Ваш email: "+currentUser.email)
+ :"";
  $("accountBtn").textContent=currentUser?"Аккаунт":"Войти";
  if(!supabaseClient)setAuthStatus("Не удалось загрузить библиотеку авторизации. Обнови страницу или проверь подключение к интернету.",true);
 }
