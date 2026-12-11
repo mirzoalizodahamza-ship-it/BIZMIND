@@ -176,7 +176,7 @@ async function signUp(){
  if(!supabaseClient)
   return setAuthStatus("Подключение к Supabase недоступно.",true);
 
- const email=$("authEmail").value.trim();
+ const email=$("authEmail").value.trim(); const name=$("authName").value.trim();
  const password=$("authPassword").value;
 
  if(!email || password.length<6)
