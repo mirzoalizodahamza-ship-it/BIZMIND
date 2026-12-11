@@ -181,9 +181,6 @@ async function signUp(){
 
  if(!name || !email || password.length<6)
  return setAuthStatus("Введи имя, email и пароль не короче 6 символов.",true);
- return setAuthStatus("Введи имя, email и пароль не короче 6 символов.",true);
-  return setAuthStatus("Введи действующий email и пароль не короче 6 символов.",true);
-
  setAuthStatus("Создаём аккаунт…");
 
  const {data,error}=await supabaseClient.auth.signUp({
