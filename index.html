@@ -264,6 +264,30 @@ async function saveNewPassword(){
  setAuthStatus("Пароль успешно изменён! Теперь можешь войти.");
 }
  
+async function saveProfileName(){
+  if(!currentUser){
+    return setAuthStatus("Сначала войди в аккаунт.",true);
+  }
+
+  const name=$("profileName").value.trim();
+
+  if(!name){
+    return setAuthStatus("Введи своё имя.",true);
+  }
+
+  const {data,error}=await supabaseClient.auth.updateUser({
+    data:{full_name:name}
+  });
+
+  if(error){
+    return setAuthStatus(error.message,true);
+  }
+
+  currentUser=data.user;
+  refreshAuthUI();
+  setAuthStatus("Имя успешно сохранено!");
+}
+
 async function initAuth(){
  if(!supabaseClient){
   setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);
