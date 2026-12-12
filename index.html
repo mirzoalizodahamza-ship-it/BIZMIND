@@ -395,7 +395,7 @@ async function initAuth(){
 
  const {data}=await supabaseClient.auth.getSession();
  currentUser=data.session?data.session.user:null;
- refreshAuthUI();
+ refreshAuthUI(); await loadUserFavorites();
 
  supabaseClient.auth.onAuthStateChange((event,session)=>{
   currentUser=session?session.user:null;
