@@ -87,10 +87,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <button class="primary" onclick="saveNewPassword()">Сохранить новый пароль</button>
     </div>
 
-    <div id="signedIn" class="hidden">
-      <p id="signedInEmail"></p>
-      <button class="secondary" onclick="signOut()">Выйти</button>
-    </div>
+<div id="signedIn" class="hidden">
+  <h3>Мой профиль BizMind</h3>
+  <p id="signedInEmail"></p>
+
+  <input id="profileName" type="text" placeholder="Твоё имя">
+
+  <button class="primary" onclick="saveProfileName()">
+    Сохранить имя
+  </button>
+
+  <button class="secondary" onclick="signOut()">Выйти</button>
+</div>
+
 
     <p class="auth-status" id="authStatus" role="status" aria-live="polite">Проверяем подключение…</p>
   </div>
