@@ -501,10 +501,10 @@ const completed=history.filter(item=>
   let html=
     '<div class="panel">'+
     '<h3>📊 Моя статистика</h3>'+
-    '<p>📚 Открыто книг: <strong>'+total+'</strong></p>'+
-    '<p>✅ Прочитано: <strong>'+completed+'</strong></p>'+
-    '<p>📖 Не прочитано: <strong>'+remaining+'</strong></p>'+
-    '</div>'+
+'<p>📚 Открыто книг: <strong>'+total+'</strong></p>'+
+'<p>📖 Хочу прочитать: <strong>'+want+'</strong></p>'+
+'<p>🔄 Читаю: <strong>'+reading+'</strong></p>'+
+'<p>✅ Прочитано: <strong>'+completed+'</strong></p>'+    '</div>'+
     '<div class="filters">'+
     '<button class="chip" onclick="setReadingHistoryFilter(\'all\')">Все</button>'+
     '<button class="chip" onclick="setReadingHistoryFilter(\'want\')">📖 Хочу прочитать</button>'+
