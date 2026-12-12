@@ -231,10 +231,10 @@ function openBook(id){
   '<h2>'+tr().ideas+'</h2><ul>'+ideas.map(item=>'<li>'+item+'</li>').join("")+'</ul>'+
   '<h2>'+tr().practice+'</h2><p>'+practice+'</p>'+
   '<button class="secondary" data-favorite-id="'+id+'" onclick="toggleFavorite(this.dataset.favoriteId)">'+(isSaved?tr().remove:tr().addSaved)+'</button>'+
+  '<button class="primary" onclick="markBookCompleted(\''+id+'\')">✓ Отметить как прочитанную</button>'+
   '<div class="locked"><div class="eyebrow">'+tr().premiumLock+'</div><p>'+tr().lockedText+'</p>'+
   '<button class="primary" data-section="plans" onclick="go(this.dataset.section)">'+tr().plans+'</button></div>';
 }
-
 async function toggleFavorite(id){
   if(!currentUser){
     alert("Чтобы сохранять избранное на разных устройствах, сначала войди в аккаунт.");
