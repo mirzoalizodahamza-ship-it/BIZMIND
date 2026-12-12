@@ -181,6 +181,7 @@ function openBook(id){
  const book=books.find(item=>item.id===id);
  if(!book)return;
  currentBook=id;
+ saveReadingHistory(id);
  go("detail");
  const isSaved=favorites.includes(id);
  const localized=bookTranslations[language]&&bookTranslations[language][id];
