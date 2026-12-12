@@ -171,7 +171,15 @@ const $=id=>document.getElementById(id),tr=()=>copy[language];
 function setText(id,value){$(id).textContent=value}
 function cycleLanguage(){language=language==="ru"?"tg":language==="tg"?"uz":"ru";document.documentElement.lang=language;$("langBtn").textContent=language.toUpperCase()+" ▾";applyLanguage();go("home")}
 function applyLanguage(){
-const t=tr();const ids={tagline:"tag",navHome:"home",navLibrary:"library",navSaved:"savedNav",navPlans:"plans",eyebrow:"eyebrow",heroLead:"lead",exploreBtn:"explore",premiumBtn:"premium",dailyTitle:"dailyTitle",dailyText:"daily",popularTitle:"popular",popularSub:"popularSub",libraryTitle:"libraryTitle",librarySub:"librarySub",savedTitle:"savedTitle",savedSub:"savedSub",plansTitle:"plansTitle",plansSub:"plansSub",freeName:"free",freeForever:"forever",freeBtn:"freeBtn",premiumName:"premiumName",monthly:"month",subscribeBtn:"subscribe",billingNote:"billing",hybridTitle:"hybridTitle",hybridText:"hybrid",backBtn:"back",footerText:"footer",disclaimer:"disclaimer"};
+const t=tr();const ids={
+aboutTitle:"aboutTitle",
+aboutSubtitle:"aboutSubtitle",
+aboutDescription:"aboutDescription",
+aboutAuthorLabel:"aboutAuthorLabel",
+aboutYearLabel:"aboutYearLabel",
+aboutVersionLabel:"aboutVersionLabel",
+aboutCopyright:"aboutCopyright",
+tagline:"tag",  navHome:"home",navLibrary:"library",navSaved:"savedNav",navPlans:"plans",eyebrow:"eyebrow",heroLead:"lead",exploreBtn:"explore",premiumBtn:"premium",dailyTitle:"dailyTitle",dailyText:"daily",popularTitle:"popular",popularSub:"popularSub",libraryTitle:"libraryTitle",librarySub:"librarySub",savedTitle:"savedTitle",savedSub:"savedSub",plansTitle:"plansTitle",plansSub:"plansSub",freeName:"free",freeForever:"forever",freeBtn:"freeBtn",premiumName:"premiumName",monthly:"month",subscribeBtn:"subscribe",billingNote:"billing",hybridTitle:"hybridTitle",hybridText:"hybrid",backBtn:"back",footerText:"footer",disclaimer:"disclaimer"};
 for(const [id,key] of Object.entries(ids))setText(id,t[key]);
 $("heroTitle").innerHTML=t.hero;$("freeFeatures").innerHTML=t.freeItems.map(x=>"<li>"+x+"</li>").join("");$("premiumFeatures").innerHTML=t.premiumItems.map(x=>"<li>"+x+"</li>").join("");$("search").placeholder=t.search;renderBooks();if(currentBook)openBook(currentBook);
 }
