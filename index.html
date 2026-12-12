@@ -462,6 +462,7 @@ function setReadingHistoryFilter(status){
   loadReadingHistory();
 }
 
+
 async function loadReadingHistory(){
   const container=$("readingHistory");
 
@@ -477,14 +478,14 @@ async function loadReadingHistory(){
     .order("last_opened_at",{ascending:false});
 
   if(error){
-    console.error("Ошибка загрузки истории:",error.message);
+    console.error(error.message);
     container.innerHTML='<p class="muted">Не удалось загрузить историю.</p>';
     return;
   }
 
   const history=data||[];
   const total=history.length;
-  const completed=history.filter(item=>item.completed).length;
+  const completed=history.filter(x=>x.completed).length;
   const remaining=total-completed;
 
   let html=
@@ -493,34 +494,47 @@ async function loadReadingHistory(){
     '<p>📚 Открыто книг: <strong>'+total+'</strong></p>'+
     '<p>✅ Прочитано: <strong>'+completed+'</strong></p>'+
     '<p>📖 Не прочитано: <strong>'+remaining+'</strong></p>'+
+    '</div>'+
+    '<div class="filters">'+
+    '<button class="chip" onclick="setReadingHistoryFilter(\'all\')">Все</button>'+
+    '<button class="chip" onclick="setReadingHistoryFilter(\'want\')">📖 Хочу прочитать</button>'+
+    '<button class="chip" onclick="setReadingHistoryFilter(\'reading\')">🔄 Читаю</button>'+
+    '<button class="chip" onclick="setReadingHistoryFilter(\'completed\')">✅ Прочитано</button>'+
     '</div>';
 
-  if(total===0){
-    html+='<p class="muted">Ты пока не открывал книги.</p>';
+  const filtered=history.filter(item=>{
+    const status=item.reading_status ||
+      (item.completed?"completed":"reading");
+    return readingHistoryFilter==="all" ||
+      status===readingHistoryFilter;
+  });
+
+  if(filtered.length===0){
+    html+='<p class="muted">В этой категории пока нет книг.</p>';
     container.innerHTML=html;
     return;
   }
 
-  html+=history.map(item=>{
+  html+=filtered.map(item=>{
     const book=books.find(b=>b.id===item.book_id);
     if(!book)return "";
 
     const date=new Date(item.last_opened_at)
       .toLocaleDateString("ru-RU");
 
-    const statusLabels={
+    const labels={
       want:"📖 Хочу прочитать",
       reading:"🔄 Читаю",
       completed:"✅ Прочитано"
     };
 
-    const status=statusLabels[item.reading_status] ||
-      (item.completed?"✅ Прочитано":"🔄 Читаю");
+    const status=item.reading_status ||
+      (item.completed?"completed":"reading");
 
     return '<div class="panel">'+
       '<strong>'+book.emoji+' '+book.title+'</strong>'+
       '<p class="muted">Последнее открытие: '+date+'</p>'+
-      '<p>Статус: <strong>'+status+'</strong></p>'+
+      '<p>Статус: <strong>'+(labels[status]||labels.reading)+'</strong></p>'+
       '<button class="secondary" data-book-id="'+book.id+
       '" onclick="openBook(this.dataset.bookId)">Открыть книгу</button>'+
       '</div>';
