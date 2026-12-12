@@ -189,11 +189,14 @@ async function saveReadingHistory(bookId){
   }
 }
 
-async function markBookCompleted(bookId){
+
+async function updateReadingStatus(bookId,status){
   if(!currentUser){
     alert("Войди в аккаунт, чтобы сохранять прогресс чтения.");
     return;
   }
+
+  const completed=status==="completed";
 
   const {error}=await supabaseClient
     .from("user_reading_history")
@@ -201,15 +204,17 @@ async function markBookCompleted(bookId){
       user_id:currentUser.id,
       book_id:bookId,
       last_opened_at:new Date().toISOString(),
-      completed:true
+      completed:completed,
+      reading_status:status
     });
 
   if(error){
-    alert("Не удалось сохранить прогресс: "+error.message);
+    alert("Не удалось сохранить статус: "+error.message);
     return;
   }
 
-  alert("Поздравляем! Книга отмечена как прочитанная.");
+  loadReadingHistory();
+  openBook(bookId);
 }
 
 function openBook(id){
