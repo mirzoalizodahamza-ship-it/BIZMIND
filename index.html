@@ -399,7 +399,7 @@ async function initAuth(){
 
  supabaseClient.auth.onAuthStateChange((event,session)=>{
   currentUser=session?session.user:null;
-  refreshAuthUI();
+  refreshAuthUI(); loadUserFavorites();
 
   if(event==="PASSWORD_RECOVERY"){
    $("authForm").classList.add("hidden");
