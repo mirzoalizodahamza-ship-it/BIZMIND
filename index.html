@@ -189,6 +189,29 @@ async function saveReadingHistory(bookId){
   }
 }
 
+async function markBookCompleted(bookId){
+  if(!currentUser){
+    alert("Войди в аккаунт, чтобы сохранять прогресс чтения.");
+    return;
+  }
+
+  const {error}=await supabaseClient
+    .from("user_reading_history")
+    .upsert({
+      user_id:currentUser.id,
+      book_id:bookId,
+      last_opened_at:new Date().toISOString(),
+      completed:true
+    });
+
+  if(error){
+    alert("Не удалось сохранить прогресс: "+error.message);
+    return;
+  }
+
+  alert("Поздравляем! Книга отмечена как прочитанная.");
+}
+
 function openBook(id){
  const book=books.find(item=>item.id===id);
  if(!book)return;
