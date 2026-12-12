@@ -226,23 +226,32 @@ async function toggleFavorite(id){
 
 function premiumNotice(){alert(tr().notice)}
 function setAuthStatus(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9b9b":"var(--muted)"}}
+
 function refreshAuthUI(){
- $("authForm").classList.toggle("hidden",!!currentUser);
- $("signedIn").classList.toggle("hidden",!currentUser);
-$("signedInEmail").textContent=currentUser 
-$("profileNameDisplay").textContent=currentUser
- ? "Имя: "+(currentUser.user_metadata?.full_name || "Не указано")
- : "";
+  $("authForm").classList.toggle("hidden",!!currentUser);
+  $("signedIn").classList.toggle("hidden",!currentUser);
 
-$("profileNameEditor").classList.add("hidden");
+  $("signedInEmail").textContent=currentUser
+    ?("Здравствуйте, "+(currentUser.user_metadata?.full_name || "пользователь")+"! Ваш email: "+currentUser.email)
+    :"";
 
- ?("Здравствуйте, "+(currentUser.user_metadata?.full_name || "пользователь")+"! Ваш email: "+currentUser.email)
- :""; $("profileCreatedAt").textContent=currentUser
- ? "Дата регистрации: "+new Date(currentUser.created_at).toLocaleDateString("ru-RU")
- : "";
- $("accountBtn").textContent=currentUser?"Аккаунт":"Войти";
- if(!supabaseClient)setAuthStatus("Не удалось загрузить библиотеку авторизации. Обнови страницу или проверь подключение к интернету.",true);
+  $("profileNameDisplay").textContent=currentUser
+    ? "Имя: "+(currentUser.user_metadata?.full_name || "Не указано")
+    :"";
+
+  $("profileNameEditor").classList.add("hidden");
+
+  $("profileCreatedAt").textContent=currentUser
+    ? "Дата регистрации: "+new Date(currentUser.created_at).toLocaleDateString("ru-RU")
+    :"";
+
+  $("accountBtn").textContent=currentUser?"Аккаунт":"Войти";
+
+  if(!supabaseClient){
+    setAuthStatus("Не удалось загрузить библиотеку авторизации. Обнови страницу или проверь подключение к интернету.",true);
+  }
 }
+
 async function signUp(){
  if(!supabaseClient)
   return setAuthStatus("Подключение к Supabase недоступно.",true);
