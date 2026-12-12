@@ -160,6 +160,23 @@ richdad:{summary:"Kitob moliyaviy savodxonlik, aktivlar va majburiyatlar o‘rta
 goal:{summary:"Kitob ishlab chiqarish korxonasi haqidagi hikoya orqali bir bo‘limdagi cheklov butun tizim natijasiga qanday ta’sir qilishini ko‘rsatadi. Asosiy boshqaruv g‘oyasi — tor joyni topish va umumiy ish oqimini yaxshilash.",ideas:["Butun tizimni eng ko‘p sekinlashtirayotgan cheklovni aniqlang.","Har bir bo‘limni band ko‘rsatish uchun ortiqcha yuklamang — umumiy natija muhim.","Boshqa jarayonlarni cheklov imkoniyatiga moslashtiring.","Bir cheklov yaxshilangach, keyingisini izlang."],practice:"Ish yoki ishlab chiqarish jarayonini kuzating. Navbat yoki kechikish ko‘p yuz beradigan bosqichni toping va sababini aniqlang."},
 thinkrich:{summary:"Kitob maqsad qo‘yish, qat’iyat, rejalashtirish va shaxsiy tashabbus haqida. Uning amaliy qiymati umumiy istaklarni aniq harakatlarga aylantirish va rivojlanishni muntazam baholashdadir.",ideas:["Maqsadni aniq va tushunarli belgilang.","Katta maqsadni kichik vazifalarga ajrating.","Reja tuzing va natijani muntazam tekshiring.","Usul ishlamasa, uni o‘zgartirishga tayyor bo‘ling."],practice:"Keyingi 30 kun uchun erishish mumkin bo‘lgan bitta maqsad yozing. Shu haftada boshlash mumkin bo‘lgan uchta harakatni belgilang."}
 }};
+ 
+async function saveReadingHistory(bookId){
+  if(!currentUser || !supabaseClient)return;
+
+  const {error}=await supabaseClient
+    .from("user_reading_history")
+    .upsert({
+      user_id:currentUser.id,
+      book_id:bookId,
+      last_opened_at:new Date().toISOString()
+    });
+
+  if(error){
+    console.error("Ошибка сохранения истории:",error.message);
+  }
+}
+
 function openBook(id){
  const book=books.find(item=>item.id===id);
  if(!book)return;
