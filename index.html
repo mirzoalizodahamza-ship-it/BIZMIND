@@ -357,6 +357,36 @@ async function saveProfileName(){
   setAuthStatus("Имя успешно сохранено!"); toggleNameEditor(false);
 }
 
+async function loadUserFavorites(){
+  if(!currentUser){
+    favorites=[];
+    return;
+  }
+
+  const userId=currentUser.id;
+
+  const {data,error}=await supabaseClient
+    .from("user_favorites")
+    .select("book_id")
+    .eq("user_id",userId);
+
+  if(error){
+    console.error("Ошибка загрузки избранного:",error.message);
+    return;
+  }
+
+  if(currentUser?.id!==userId)return;
+
+  favorites=(data||[]).map(item=>item.book_id);
+
+  try{
+    localStorage.setItem(
+      "bizmind-favorites",
+      JSON.stringify(favorites)
+    );
+  }catch(e){}
+}
+
 async function initAuth(){
  if(!supabaseClient){
   setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);
