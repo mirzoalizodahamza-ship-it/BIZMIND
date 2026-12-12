@@ -507,6 +507,10 @@ const progress=total===0
 '<p>📖 Хочу прочитать: <strong>'+want+'</strong></p>'+
 '<p>🔄 Читаю: <strong>'+reading+'</strong></p>'+
 '<p>✅ Прочитано: <strong>'+completed+'</strong></p>'+    '</div>'+
+   '<p>📈 Общий прогресс: <strong>'+progress+'%</strong></p>'+
+'<div style="background:#263b55;border-radius:20px;height:14px;overflow:hidden;">'+
+'<div style="width:'+progress+'%;background:#e5bd68;height:14px;border-radius:20px;"></div>'+
+'</div>'+
     '<div class="filters">'+
     '<button class="chip" onclick="setReadingHistoryFilter(\'all\')">Все</button>'+
     '<button class="chip" onclick="setReadingHistoryFilter(\'want\')">📖 Хочу прочитать</button>'+
