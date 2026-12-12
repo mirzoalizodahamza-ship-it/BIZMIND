@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081326">
+<title>BizMind — Добавить книгу</title>
+<style>
+:root{--bg:#071225;--panel:#101f37;--panel2:#172943;--line:#2b405d;--gold:#e4bd69;--text:#f4f6fb;--muted:#aab8cc;--green:#7fd1a7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c3151 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Arial,sans-serif}.wrap{max-width:900px;margin:auto;padding:24px 16px 60px}a{color:var(--gold)}h1{color:var(--gold);margin:8px 0}h2{font-size:19px;color:var(--gold);margin:24px 0 10px}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}label{font-weight:650;color:#e5eaf2}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#08172b;color:var(--text);padding:11px 12px;font:inherit}textarea{min-height:95px;resize:vertical}.ideas textarea{min-height:65px}.btn{border:1px solid var(--gold);border-radius:10px;padding:11px 16px;background:#263852;color:var(--gold);font-weight:750;font:inherit;cursor:pointer}.btn.primary{background:var(--gold);color:#172338}.btn:active{transform:translateY(1px)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.output{min-height:190px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#0b1b30;color:var(--muted);border-radius:8px}.status{min-height:22px;color:var(--green);margin-top:8px}.small{font-size:13px;color:var(--muted)}@media(max-width:620px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="./">← Вернуться в BizMind</a></p>
+<h1>📚 Добавить книгу</h1>
+<p class="muted">Заполни форму — инструмент подготовит фрагменты кода для библиотеки BizMind на трёх языках.</p>
+<div class="notice">Важно: эта страница только готовит код. Она не публикует книгу автоматически. После генерации скопируй три блока в index.html на GitHub и сохрани изменения.</div>
+
+<section class="panel">
+<h2>1. Основная информация</h2>
+<div class="grid">
+<div class="field"><label for="id">ID книги (латиницей, без пробелов)</label><input id="id" placeholder="например, atomic-habits"></div>
+<div class="field"><label for="emoji">Эмодзи обложки</label><input id="emoji" value="📘" maxlength="8"></div>
+<div class="field"><label for="title">Название книги</label><input id="title" placeholder="Название на английском или русском"></div>
+<div class="field"><label for="author">Автор</label><input id="author" placeholder="Имя автора"></div>
+<div class="field"><label for="category">Категория</label><select id="category"><option value="0">Бизнес</option><option value="1">Финансы</option><option value="2">Менеджмент</option><option value="3">Лидерство / Развитие</option></select></div>
+<div class="field"><label for="level">Метка категории</label><input id="level" value="Развитие"></div>
+</div>
+<div class="field"><label for="ruSummary">Краткое описание — русский</label><textarea id="ruSummary" placeholder="О чём эта книга и чему учит..."></textarea></div>
+<div class="field"><label>Главные идеи — русский (по одной в каждом поле)</label>
+<div class="ideas" id="ruIdeas">
+<textarea class="idea" placeholder="Идея 1"></textarea><textarea class="idea" placeholder="Идея 2"></textarea><textarea class="idea" placeholder="Идея 3"></textarea><textarea class="idea" placeholder="Идея 4"></textarea>
+</div></div>
+<div class="field"><label for="ruPractice">Практическое задание — русский</label><textarea id="ruPractice"></textarea></div>
+</section>
+
+<section class="panel">
+<h2>2. Тоҷикӣ</h2>
+<div class="field"><label for="tgSummary">Хулосаи кӯтоҳ</label><textarea id="tgSummary"></textarea></div>
+<div class="field"><label>Ғояҳои асосӣ (ҳар ғоя дар майдони алоҳида)</label><div class="ideas" id="tgIdeas"><textarea class="idea" placeholder="Ғояи 1"></textarea><textarea class="idea" placeholder="Ғояи 2"></textarea><textarea class="idea" placeholder="Ғояи 3"></textarea><textarea class="idea" placeholder="Ғояи 4"></textarea></div></div>
+<div class="field"><label for="tgPractice">Машқи амалӣ</label><textarea id="tgPractice"></textarea></div>
+</section>
+
+<section class="panel">
+<h2>3. O‘zbekcha</h2>
+<div class="field"><label for="uzSummary">Qisqacha mazmun</label><textarea id="uzSummary"></textarea></div>
+<div class="field"><label>Asosiy g‘oyalar (har birini alohida maydonga yozing)</label><div class="ideas" id="uzIdeas"><textarea class="idea" placeholder="1-g‘oya"></textarea><textarea class="idea" placeholder="2-g‘oya"></textarea><textarea class="idea" placeholder="3-g‘oya"></textarea><textarea class="idea" placeholder="4-g‘oya"></textarea></div></div>
+<div class="field"><label for="uzPractice">Amaliy mashq</label><textarea id="uzPractice"></textarea></div>
+<div class="actions"><button class="btn primary" id="generate">Сформировать код</button><button class="btn" id="clear" type="button">Очистить форму</button></div>
+<p class="status" id="status" role="status"></p>
+</section>
+
+<section class="panel">
+<h2>4. Код для index.html</h2>
+<p class="small">Блок 1 — добавь объект в массив const books=[ ... ] перед закрывающей ];.</p>
+<textarea class="output" id="outBook" readonly placeholder="Здесь появится код основной книги"></textarea><button class="btn copy" data-target="outBook">Копировать блок 1</button>
+<p class="small">Блок 2 — добавь внутрь раздела tg: { ... } объекта bookTranslations, перед закрывающей скобкой раздела.</p>
+<textarea class="output" id="outTg" readonly placeholder="Здесь появится таджикский перевод"></textarea><button class="btn copy" data-target="outTg">Копировать блок 2</button>
+<p class="small">Блок 3 — добавь внутрь раздела uz: { ... } объекта bookTranslations, перед закрывающей скобкой раздела.</p>
+<textarea class="output" id="outUz" readonly placeholder="Здесь появится узбекский перевод"></textarea><button class="btn copy" data-target="outUz">Копировать блок 3</button>
+</section>
+<p class="small">Совет: сначала проверь все три языка. Не вставляй один и тот же ID дважды. Для защиты авторских прав используй собственные краткие изложения, а не полный текст защищённых книг.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function values(id){return [...$(id).querySelectorAll("textarea")].map(x=>x.value.trim()).filter(Boolean)}
+function makeTranslation(summary,ideas,practice){return {summary,ideas,practice}}
+function generate(){
+ const id=$("id").value.trim(),title=$("title").value.trim(),author=$("author").value.trim();
+ const ruIdeas=values("ruIdeas"),tgIdeas=values("tgIdeas"),uzIdeas=values("uzIdeas");
+ const required=[id,title,author,$("ruSummary").value.trim(),$("tgSummary").value.trim(),$("uzSummary").value.trim(),$("ruPractice").value.trim(),$("tgPractice").value.trim(),$("uzPractice").value.trim()];
+ if(required.some(x=>!x)||!ruIdeas.length||!tgIdeas.length||!uzIdeas.length){$("status").textContent="Заполни ID, название, автора, описания, хотя бы одну идею и практическое задание на каждом языке.";return}
+ if(!/^[a-z0-9-]+$/.test(id)){$("status").textContent="ID: только маленькие латинские буквы, цифры и дефис.";return}
+ const base={id,title,author,cat:Number($("category").value),emoji:$("emoji").value.trim()||"📘",level:$("level").value.trim()||"Развитие",summary:$("ruSummary").value.trim(),ideas:ruIdeas,practice:$("ruPractice").value.trim()};
+ const tg=makeTranslation($("tgSummary").value.trim(),tgIdeas,$("tgPractice").value.trim());
+ const uz=makeTranslation($("uzSummary").value.trim(),uzIdeas,$("uzPractice").value.trim());
+ $("outBook").value=",\n"+JSON.stringify(base,null,2);
+ $("outTg").value=",\n"+id+":"+JSON.stringify(tg,null,2);
+ $("outUz").value=",\n"+id+":"+JSON.stringify(uz,null,2);
+ $("status").textContent="Готово! Скопируй три блока и добавь их в указанные места index.html.";
+}
+$("generate").addEventListener("click",generate);
+$("clear").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.id==="emoji")x.value="📘";else x.value=""});$("category").value="0";$("level").value="Развитие";$("status").textContent="Форма очищена."});
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",async()=>{const text=$(btn.dataset.target).value;if(!text){$("status").textContent="Сначала сформируй код.";return}try{await navigator.clipboard.writeText(text);$("status").textContent="Код скопирован."}catch(e){$(btn.dataset.target).focus();$(btn.dataset.target).select();$("status").textContent="Выделил код — нажми «Копировать» в меню телефона."}}));
+</script>
+</body>
+</html>
