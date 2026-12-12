@@ -467,7 +467,7 @@ async function loadReadingHistory(){
 
   const {data,error}=await supabaseClient
     .from("user_reading_history")
-    .select("book_id,last_opened_at,completed")
+    .select("book_id,last_opened_at,completed,reading_status")
     .eq("user_id",currentUser.id)
     .order("last_opened_at",{ascending:false});
 
@@ -503,10 +503,19 @@ async function loadReadingHistory(){
     const date=new Date(item.last_opened_at)
       .toLocaleDateString("ru-RU");
 
+    const statusLabels={
+      want:"📖 Хочу прочитать",
+      reading:"🔄 Читаю",
+      completed:"✅ Прочитано"
+    };
+
+    const status=statusLabels[item.reading_status] ||
+      (item.completed?"✅ Прочитано":"🔄 Читаю");
+
     return '<div class="panel">'+
       '<strong>'+book.emoji+' '+book.title+'</strong>'+
       '<p class="muted">Последнее открытие: '+date+'</p>'+
-      '<p>'+(item.completed?'✅ Прочитано':'📖 В процессе')+'</p>'+
+      '<p>Статус: <strong>'+status+'</strong></p>'+
       '<button class="secondary" data-book-id="'+book.id+
       '" onclick="openBook(this.dataset.bookId)">Открыть книгу</button>'+
       '</div>';
