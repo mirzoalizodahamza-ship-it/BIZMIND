@@ -497,7 +497,9 @@ const reading=history.filter(item=>
 const completed=history.filter(item=>
   item.reading_status==="completed" || item.completed
 ).length;
-
+const progress=total===0
+  ? 0
+  : Math.round((completed/total)*100);
   let html=
     '<div class="panel">'+
     '<h3>📊 Моя статистика</h3>'+
