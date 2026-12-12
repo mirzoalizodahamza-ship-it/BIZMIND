@@ -180,9 +180,7 @@ function go(section){
     refreshAuthUI();
     loadReadingHistory();
   }
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}                                                                                                                                                                                                                                                                                            } ;window.scrollTo({top:0,behavior:"smooth"})}
+  window.scrollTo({top:0,behavior:"smooth"});}                                                                                                                                                                                                                                                                                            } ;window.scrollTo({top:0,behavior:"smooth"})}
 function card(b){return '<article class="book"><div class="cover">'+b.emoji+'</div><h3>'+b.title+'</h3><p class="author">'+b.author+'</p><div class="book-meta"><span class="tag">'+tr().cats[b.cat]+'</span><span class="tag">Free</span></div><button class="secondary" onclick="openBook(\''+b.id+'\')">'+tr().read+'</button></article>'}
 function renderBooks(){const q=($("search").value||"").toLowerCase();const filtered=books.filter(b=>(category<0||b.cat===category)&&(b.title+" "+b.author+" "+b.summary).toLowerCase().includes(q));$("bookGrid").innerHTML=filtered.length?filtered.map(card).join(""):'<div class="empty">'+tr().noResults+'</div>';$("featuredGrid").innerHTML=books.slice(0,3).map(card).join("");$("filters").innerHTML='<button class="chip '+(category<0?"active":"")+'" onclick="setCategory(-1)">'+tr().all+'</button>'+tr().cats.map((c,i)=>'<button class="chip '+(category===i?"active":"")+'" onclick="setCategory('+i+')">'+c+'</button>').join("")}
 function setCategory(n){category=n;renderBooks()}
