@@ -449,6 +449,7 @@ async function loadUserFavorites(){
   }catch(e){}
 }
 
+
 async function loadReadingHistory(){
   const container=$("readingHistory");
 
@@ -459,7 +460,7 @@ async function loadReadingHistory(){
 
   const {data,error}=await supabaseClient
     .from("user_reading_history")
-    .select("book_id,last_opened_at")
+    .select("book_id,last_opened_at,completed")
     .eq("user_id",currentUser.id)
     .order("last_opened_at",{ascending:false});
 
@@ -469,26 +470,43 @@ async function loadReadingHistory(){
     return;
   }
 
-  if(!data || data.length===0){
-    container.innerHTML='<p class="muted">Ты пока не открывал книги.</p>';
+  const history=data||[];
+  const total=history.length;
+  const completed=history.filter(item=>item.completed).length;
+  const remaining=total-completed;
+
+  let html=
+    '<div class="panel">'+
+    '<h3>📊 Моя статистика</h3>'+
+    '<p>📚 Открыто книг: <strong>'+total+'</strong></p>'+
+    '<p>✅ Прочитано: <strong>'+completed+'</strong></p>'+
+    '<p>📖 Не прочитано: <strong>'+remaining+'</strong></p>'+
+    '</div>';
+
+  if(total===0){
+    html+='<p class="muted">Ты пока не открывал книги.</p>';
+    container.innerHTML=html;
     return;
   }
 
-  container.innerHTML=data.map(item=>{
+  html+=history.map(item=>{
     const book=books.find(b=>b.id===item.book_id);
     if(!book)return "";
 
-    const date=new Date(item.last_opened_at).toLocaleDateString("ru-RU");
+    const date=new Date(item.last_opened_at)
+      .toLocaleDateString("ru-RU");
 
     return '<div class="panel">'+
       '<strong>'+book.emoji+' '+book.title+'</strong>'+
       '<p class="muted">Последнее открытие: '+date+'</p>'+
+      '<p>'+(item.completed?'✅ Прочитано':'📖 В процессе')+'</p>'+
       '<button class="secondary" data-book-id="'+book.id+
       '" onclick="openBook(this.dataset.bookId)">Открыть книгу</button>'+
       '</div>';
   }).join("");
-}
 
+  container.innerHTML=html;
+}
 async function initAuth(){
  if(!supabaseClient){
   setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);
