@@ -484,9 +484,19 @@ async function loadReadingHistory(){
   }
 
   const history=data||[];
-  const total=history.length;
-  const completed=history.filter(x=>x.completed).length;
-  const remaining=total-completed;
+const total=history.length;
+
+const want=history.filter(item=>
+  item.reading_status==="want"
+).length;
+
+const reading=history.filter(item=>
+  item.reading_status==="reading"
+).length;
+
+const completed=history.filter(item=>
+  item.reading_status==="completed" || item.completed
+).length;
 
   let html=
     '<div class="panel">'+
