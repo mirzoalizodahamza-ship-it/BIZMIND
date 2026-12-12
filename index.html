@@ -91,15 +91,25 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <h3>Мой профиль BizMind</h3>
   <p id="signedInEmail"></p>
 <p id="profileCreatedAt"></p>
-  <input id="profileName" type="text" placeholder="Твоё имя">
+ 
+<p id="profileNameDisplay"></p>
 
+<button class="secondary" type="button" onclick="toggleNameEditor(true)">
+  Изменить имя
+</button>
+
+<div id="profileNameEditor" class="hidden">
+  <input id="profileName" type="text" placeholder="Твоё имя">
   <button class="primary" onclick="saveProfileName()">
     Сохранить имя
   </button>
+  <button class="secondary" type="button" onclick="toggleNameEditor(false)">
+    Отмена
+  </button>
+</div>
 
   <button class="secondary" onclick="signOut()">Выйти</button>
 </div>
-
 
     <p class="auth-status" id="authStatus" role="status" aria-live="polite">Проверяем подключение…</p>
   </div>
