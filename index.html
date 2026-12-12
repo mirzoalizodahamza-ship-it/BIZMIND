@@ -181,7 +181,49 @@ function openBook(id){
   '<div class="locked"><div class="eyebrow">'+tr().premiumLock+'</div><p>'+tr().lockedText+'</p>'+
   '<button class="primary" data-section="plans" onclick="go(this.dataset.section)">'+tr().plans+'</button></div>';
 }
-function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("bizmind-favorites",JSON.stringify(favorites))}catch(e){}openBook(id)}
+
+async function toggleFavorite(id){
+  if(!currentUser){
+    alert("Чтобы сохранять избранное на разных устройствах, сначала войди в аккаунт.");
+    return;
+  }
+
+  const isFavorite=favorites.includes(id);
+
+  if(isFavorite){
+    const {error}=await supabaseClient
+      .from("user_favorites")
+      .delete()
+      .eq("user_id",currentUser.id)
+      .eq("book_id",id);
+
+    if(error){
+      alert("Не удалось удалить книгу: "+error.message);
+      return;
+    }
+
+    favorites=favorites.filter(x=>x!==id);
+
+  }else{
+    const {error}=await supabaseClient
+      .from("user_favorites")
+      .insert({user_id:currentUser.id,book_id:id});
+
+    if(error){
+      alert("Не удалось добавить книгу: "+error.message);
+      return;
+    }
+
+    favorites=[...favorites,id];
+  }
+
+  try{
+    localStorage.setItem("bizmind-favorites",JSON.stringify(favorites));
+  }catch(e){}
+
+  openBook(id);
+}
+
 function premiumNotice(){alert(tr().notice)}
 function setAuthStatus(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9b9b":"var(--muted)"}}
 function refreshAuthUI(){
