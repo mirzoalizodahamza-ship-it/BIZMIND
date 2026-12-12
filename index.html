@@ -455,7 +455,12 @@ async function loadUserFavorites(){
     );
   }catch(e){}
 }
+let readingHistoryFilter="all";
 
+function setReadingHistoryFilter(status){
+  readingHistoryFilter=status;
+  loadReadingHistory();
+}
 
 async function loadReadingHistory(){
   const container=$("readingHistory");
