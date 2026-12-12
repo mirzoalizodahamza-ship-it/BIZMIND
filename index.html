@@ -275,6 +275,15 @@ async function saveNewPassword(){
  refreshAuthUI();
  setAuthStatus("Пароль успешно изменён! Теперь можешь войти.");
 }
+
+function toggleNameEditor(show){
+  $("profileNameEditor").classList.toggle("hidden",!show);
+
+  if(show){
+    $("profileName").value =
+      currentUser?.user_metadata?.full_name || "";
+  }
+}
  
 async function saveProfileName(){
   if(!currentUser){
