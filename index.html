@@ -312,7 +312,7 @@ async function saveProfileName(){
 
   currentUser=data.user;
   refreshAuthUI();
-  setAuthStatus("Имя успешно сохранено!");
+  setAuthStatus("Имя успешно сохранено!"); toggleNameEditor(false);
 }
 
 async function initAuth(){
