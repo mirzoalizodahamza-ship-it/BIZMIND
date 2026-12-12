@@ -362,7 +362,7 @@ function setAuthStatus(message,isError=false){const el=$("authStatus");if(el){el
 function refreshAuthUI(){
   $("authForm").classList.toggle("hidden",!!currentUser);
   $("signedIn").classList.toggle("hidden",!currentUser);
-
+$("authIntro").classList.toggle("hidden",!!currentUser);
   $("signedInEmail").textContent=currentUser
     ?("Здравствуйте, "+(currentUser.user_metadata?.full_name || "пользователь")+"! Ваш email: "+currentUser.email)
     :"";
