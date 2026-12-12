@@ -179,7 +179,9 @@ function refreshAuthUI(){
  $("signedIn").classList.toggle("hidden",!currentUser);
 $("signedInEmail").textContent=currentUser
  ?("Здравствуйте, "+(currentUser.user_metadata?.full_name || "пользователь")+"! Ваш email: "+currentUser.email)
- :"";
+ :""; $("profileCreatedAt").textContent=currentUser
+ ? "Дата регистрации: "+new Date(currentUser.created_at).toLocaleDateString("ru-RU")
+ : "";
  $("accountBtn").textContent=currentUser?"Аккаунт":"Войти";
  if(!supabaseClient)setAuthStatus("Не удалось загрузить библиотеку авторизации. Обнови страницу или проверь подключение к интернету.",true);
 }
