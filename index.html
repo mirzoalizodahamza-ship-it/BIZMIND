@@ -423,6 +423,46 @@ async function loadUserFavorites(){
   }catch(e){}
 }
 
+async function loadReadingHistory(){
+  const container=$("readingHistory");
+
+  if(!currentUser){
+    container.innerHTML='<p class="muted">Войди в аккаунт, чтобы увидеть историю.</p>';
+    return;
+  }
+
+  const {data,error}=await supabaseClient
+    .from("user_reading_history")
+    .select("book_id,last_opened_at")
+    .eq("user_id",currentUser.id)
+    .order("last_opened_at",{ascending:false});
+
+  if(error){
+    console.error("Ошибка загрузки истории:",error.message);
+    container.innerHTML='<p class="muted">Не удалось загрузить историю.</p>';
+    return;
+  }
+
+  if(!data || data.length===0){
+    container.innerHTML='<p class="muted">Ты пока не открывал книги.</p>';
+    return;
+  }
+
+  container.innerHTML=data.map(item=>{
+    const book=books.find(b=>b.id===item.book_id);
+    if(!book)return "";
+
+    const date=new Date(item.last_opened_at).toLocaleDateString("ru-RU");
+
+    return '<div class="panel">'+
+      '<strong>'+book.emoji+' '+book.title+'</strong>'+
+      '<p class="muted">Последнее открытие: '+date+'</p>'+
+      '<button class="secondary" data-book-id="'+book.id+
+      '" onclick="openBook(this.dataset.bookId)">Открыть книгу</button>'+
+      '</div>';
+  }).join("");
+}
+
 async function initAuth(){
  if(!supabaseClient){
   setAuthStatus("Не удалось загрузить Supabase. Проверь интернет и обнови страницу.",true);
